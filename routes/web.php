@@ -1,8 +1,11 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\siswaController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\InventoryController;
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -20,8 +23,10 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::resource('siswa', siswaController::class);
     Route::get('contacts/create', [siswaController::class, 'create'])->name('contacts.create');
-
 });
 
+Route::resource('inventory', InventoryController::class);
 
-require __DIR__.'/auth.php';
+Route::resource('categories', CategoryController::class);
+
+require __DIR__ . '/auth.php';
